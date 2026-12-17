@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USGN — Unité Spéciale de la Garde Nationale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #0e121b;
+      --surface-2: #141925;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --amber: #f59e0b;
+      --bat-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 32 32'%3E%3Cpath d='M16 12c-1-2-2.5-2.5-4-1.5-1.5-3-5-4.5-10-3 2 2 2.5 4.5 1.5 7 3.5-1 6 0 7.5 2.5 1-1.5 3-1.5 5 1 2-2.5 4-2.5 5-1 1.5-2.5 4-3.5 7.5-2.5-1-2.5-.5-5 1.5-7-5-1.5-8.5 0-10 3-1.5-1-3-.5-4 1.5z' fill='%2338bdf8' stroke='%23f59e0b' stroke-width='1.2'/%3E%3C/svg%3E") 14 14, auto;
+      --bat-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 32 32'%3E%3Cpath d='M16 11c-1.2-2.2-2.8-2.8-4.5-1.6-1.7-3.4-5.6-5-11-3.4 2.2 2.2 2.8 5 1.7 7.8 3.9-1.1 6.7 0 8.3 2.8 1.1-1.7 3.3-1.7 5.5 1.1 2.2-2.8 4.4-2.8 5.5-1.1 1.6-2.8 4.4-3.9 8.3-2.8-1.1-2.8-.5-5.6 1.7-7.8-5.4-1.6-9.3 0-11 3.4-1.7-1.2-3.3-.6-4.5 1.6z' fill='%23f59e0b' stroke='%2338bdf8' stroke-width='1.4'/%3E%3C/svg%3E") 14 14, pointer;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background:
+        radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.08), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Cairo', sans-serif;
+      cursor: var(--bat-default);
+      line-height: 1.6;
+    }
+
+    a, button, input {
+      cursor: var(--bat-pointer) !important;
+      font-family: inherit;
+    }
+
+    /* Sticky Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 9, 14, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(245, 158, 11, 0.2));
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--cyan);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      transition: 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(30px, 5vw, 48px);
+      font-weight: 700;
+      line-height: 1.15;
+      max-width: 780px;
+      margin: 0 auto 16px;
+    }
+
+    .hero h1 span { color: var(--cyan); }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: #061018;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover { background: #7dd3fc; }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #161002;
+      border-color: transparent;
+    }
+
+    .btn-amber:hover { background: #fbbf24; }
+
+    /* Section Headings */
+    .sec-head {
+      margin-bottom: 28px;
+    }
+
+    .sec-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .sec-head h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .sec-head p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      transition: 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.28);
+    }
+
+    .card-highlight {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.06), var(--surface));
+    }
+
+    /* Steps */
+    .step-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    /* Staff */
+    .staff-rank {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .staff-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .staff-role {
+      font-size: 13.5px;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+
+    /* Rules */
+    .rules-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .rules-list li {
+      font-size: 14px;
+      color: #cbd5e1;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .rules-list li::before {
+      content: "•";
+      color: var(--cyan);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    /* Commands */
+    .cmd-toolbar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--cyan); }
+
+    .cmd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cmd-card:hover { border-color: rgba(56, 189, 248, 0.35); }
+
+    .cmd-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cmd-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cyan);
+    }
+
+    .copy-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+      transition: 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: var(--cyan);
+    }
+
+    .cmd-ar {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+      text-align: right;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 99;
+    }
+
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 40px; }
+      section { padding: 42px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">US</div>
+        <div class="brand-text">
+          <strong>USGN</strong>
+          <span>Garde Nationale</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#admission">Admission</a>
+        <a href="#commandement">Commandement</a>
+        <a href="#reglement">Règlement</a>
+        <a href="#commandes">Commandes (27)</a>
+        <a href="#liens">Liens Officiels</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill">● ADMISSION STRICTEMENT PAR FORMULAIRE</div>
+      <h1>Unité Spéciale de la <span>Garde Nationale</span></h1>
+      <p>Portail officiel de l'USGN. Toutes les informations essentielles réunies sur une seule page claire : procédure d'admission, commandement, règlement, 27 commandes RP et liens officiels.</p>
+      <div class="actions">
+        <a class="btn btn-amber" href="https://docs.google.com/forms/d/e/1FAIpQLSdCuvHmBBX_BT81GunVDOzxf-jlbEnGTm1fDr1AM1fr4Ow7iw/viewform?usp=header" target="_blank" rel="noopener">Remplir l'Application ↗</a>
+        <a class="btn btn-primary" href="https://discord.gg/22wNFShfG" target="_blank" rel="noopener">Rejoindre Discord USGN</a>
+        <a class="btn" href="https://usgn-official-handbook.wisp.uno/" target="_blank" rel="noopener">Official Handbook ↗</a>
+      </div>
+    </section>
+
+    <!-- Admission -->
+    <section id="admission">
+      <div class="sec-head">
+        <span class="sec-label">01 — RECRUTEMENT</span>
+        <h2>Système d'Admission Obligatoire</h2>
+        <p>Personne ne peut intégrer la faction sans avoir rempli le formulaire officiel et obtenu la validation du commandement.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="step-num">ÉTAPE 01</span>
+          <h3>Lire le Handbook & Règlement</h3>
+          <p>Prenez connaissance des règles de respect, de discipline et de l'Official Handbook avant de postuler.</p>
+        </div>
+        <div class="card card-highlight">
+          <span class="step-num" style="color: var(--amber);">ÉTAPE 02</span>
+          <h3>Remplir le Google Form</h3>
+          <p>Complétez le formulaire d'admission avec des réponses sérieuses et complètes.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">ÉTAPE 03</span>
+          <h3>Discord & Validation</h3>
+          <p>Rejoignez le serveur Discord USGN et attendez l'examen de votre dossier par la direction.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commandement -->
+    <section id="commandement">
+      <div class="sec-head">
+        <span class="sec-label">02 — HIÉRARCHIE</span>
+        <h2>Commandement USGN</h2>
+        <p>Les responsables officiels de l'unité.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card card-highlight">
+          <span class="staff-rank">Rank 01</span>
+          <div class="staff-name">Chafik</div>
+          <div class="staff-role">USGN Leader</div>
+        </div>
+        <div class="card">
+          <span class="staff-rank">Rank 02</span>
+          <div class="staff-name">Djo</div>
+          <div class="staff-role">Assistant Leader</div>
+        </div>
+        <div class="card">
+          <span class="staff-rank">Rank 03</span>
+          <div class="staff-name">Chokri</div>
+          <div class="staff-role">Deputy Assistant Leader</div>
+        </div>
+        <div class="card">
+          <span class="staff-rank">Rank 04</span>
+          <div class="staff-name">Shiro</div>
+          <div class="staff-role">Brigadier General</div>
+        </div>
+        <div class="card">
+          <span class="staff-rank">Rank 04</span>
+          <div class="staff-name">Emily</div>
+          <div class="staff-role">Brigadier General</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Règlement -->
+    <section id="reglement">
+      <div class="sec-head">
+        <span class="sec-label">03 — DISCIPLINE</span>
+        <h2>Règlement & Respect</h2>
+        <p>Les règles fondamentales à respecter par chaque membre.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Respect & Conduite</h3>
+          <ul class="rules-list">
+            <li>Respect absolu envers tous les membres, les supérieurs et les joueurs (IC & OOC).</li>
+            <li>Aucune insulte, provocation ou comportement toxique toléré.</li>
+            <li>Utilisation professionnelle de la radio (<code style="color:var(--cyan);">/r</code> et <code style="color:var(--cyan);">/d</code>).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Intégrité & Sanctions</h3>
+          <ul class="rules-list">
+            <li>Interdiction stricte d'abuser des commandes (<code style="color:var(--cyan);">/cuff</code>, <code style="color:var(--cyan);">/charge</code>, <code style="color:var(--cyan);">/ticket</code>).</li>
+            <li>Obéissance aux directives du commandement en intervention.</li>
+            <li>Tout abus grave entraîne sanction, rétrogradation ou exclusion définitive.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Commandes -->
+    <section id="commandes">
+      <div class="sec-head">
+        <span class="sec-label">04 — COMMANDES RP</span>
+        <h2>Liste Complète des 27 Commandes</h2>
+        <p>Recherchez rapidement une commande ou copiez-la en un clic.</p>
+      </div>
+      <div class="cmd-toolbar">
+        <input id="cmdSearch" class="search-input" type="text" placeholder="Rechercher (/cuff, /impound, تفتيش, دعم...)" oninput="renderCommands()" />
+      </div>
+      <div id="cmdGrid" class="grid-3"></div>
+    </section>
+
+    <!-- Liens Officiels -->
+    <section id="liens">
+      <div class="sec-head">
+        <span class="sec-label">05 — ACCÈS RAPIDE</span>
+        <h2>Liens Officiels USGN</h2>
+        <p>Tous les liens vérifiés de la faction.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Discord Principal USGN</h3>
+          <p style="margin-bottom:14px;">Serveur officiel de la faction pour les membres et candidats.</p>
+          <div class="actions" style="justify-content:flex-start;">
+            <a class="btn btn-primary" href="https://discord.gg/22wNFShfG" target="_blank" rel="noopener">Rejoindre ↗</a>
+            <button class="btn" onclick="copyText('https://discord.gg/22wNFShfG')">Copier</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Discord Social Media</h3>
+          <p style="margin-bottom:14px;">Espace communautaire, médias et annonces publiques.</p>
+          <div class="actions" style="justify-content:flex-start;">
+            <a class="btn" href="https://discord.gg/sdjtDX8KR" target="_blank" rel="noopener">Rejoindre ↗</a>
+            <button class="btn" onclick="copyText('https://discord.gg/sdjtDX8KR')">Copier</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Official Handbook</h3>
+          <p style="margin-bottom:14px;">Documentation officielle complète de l'USGN.</p>
+          <div class="actions" style="justify-content:flex-start;">
+            <a class="btn" href="https://usgn-official-handbook.wisp.uno/" target="_blank" rel="noopener">Ouvrir ↗</a>
+            <button class="btn" onclick="copyText('https://usgn-official-handbook.wisp.uno/')">Copier</button>
+          </div>
+        </div>
+        <div class="card card-highlight">
+          <h3>Formulaire d'Admission</h3>
+          <p style="margin-bottom:14px;">Obligatoire pour toute personne souhaitant intégrer l'USGN.</p>
+          <div class="actions" style="justify-content:flex-start;">
+            <a class="btn btn-amber" href="https://docs.google.com/forms/d/e/1FAIpQLSdCuvHmBBX_BT81GunVDOzxf-jlbEnGTm1fDr1AM1fr4Ow7iw/viewform?usp=header" target="_blank" rel="noopener">Postuler ↗</a>
+            <button class="btn" onclick="copyText('https://docs.google.com/forms/d/e/1FAIpQLSdCuvHmBBX_BT81GunVDOzxf-jlbEnGTm1fDr1AM1fr4Ow7iw/viewform?usp=header')">Copier</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 USGN — Unité Spéciale de la Garde Nationale. Portail Officiel.
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">Copié !</div>
+
+  <script>
+    const COMMANDS = [
+      ["/cuff [ID]", "تكبيل لاعب."],
+      ["/uncuff [ID]", "فك تكبيل لاعب."],
+      ["/drag [ID]", "جر لاعب مقيّد."],
+      ["/frisk [ID]", "تفتيش لاعب."],
+      ["/charge [ID] [Reason]", "إضافة تهمة للاعب."],
+      ["/wanted", "عرض قائمة المطلوبين."],
+      ["/clearwanted [ID]", "إزالة المطلوبية عن لاعب."],
+      ["/arrest [ID]", "إلقاء القبض على لاعب."],
+      ["/detain [ID]", "احتجاز لاعب."],
+      ["/ticket [ID] [Amount]", "إعطاء مخالفة."],
+      ["/backup", "طلب دعم."],
+      ["/badge", "الدخول أو الخروج من الخدمة."],
+      ["/r [Message]", "(ic)التحدث مع أعضاء الفاكشن."],
+      ["/d [Message]", "التواصل مع الأقسام الأخرى."],
+      ["/m [Message]", "إرسال أمر عبر الميكروفون."],
+      ["/eject [ID]", "إخراج لاعب من المركبة."],
+      ["/impound", "حجز مركبة."],
+      ["/tow", "سحب مركبة."],
+      ["/lock", "غلق المركبة."],
+      ["/unlock", "فتح المركبة."],
+      ["/sirens", "تشغيل أو إيقاف الـSirens."],
+      ["/lights", "تشغيل أو إيقاف أضواء المركبة."],
+      ["/members", "عرض أعضاء الفاكشن."],
+      ["/f [Message]", "(ooc)شات الفاكشن."],
+      ["/Gov  [Message]", "إرسال إعلان.."],
+      ["/gate", "فتح أو غلق بوابة المقر."],
+      ["/doors", "فتح أو غلق أبواب المقر."]
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
+
+    function copyText(text) {
+      navigator.clipboard.writeText(text).then(() => showToast('Copié: ' + text));
+    }
+
+    function renderCommands() {
+      const q = (document.getElementById('cmdSearch').value || '').toLowerCase().trim();
+      const grid = document.getElementById('cmdGrid');
+      const filtered = COMMANDS.filter(([c, d]) => !q || c.toLowerCase().includes(q) || d.toLowerCase().includes(q));
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">Aucune commande trouvée.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(([c, d]) => `
+        <div class="cmd-card">
+          <div class="cmd-top">
+            <span class="cmd-code">${c}</span>
+            <button class="copy-btn" onclick="copyText('${c.replace(/'/g, "\\'")}')">Copier</button>
+          </div>
+          <div class="cmd-ar">${d}</div>
+        </div>
+      `).join('');
+    }
+
+    renderCommands();
+  </script>
+</body>
+</html>
